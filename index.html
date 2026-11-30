@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="fluent">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPLens Web — Deep IPv4/IPv6 Forensic, IANA Genesis, BGP/RPKI &amp; Purity Suite</title>
+  <meta name="description" content="Zero-key client-side IPv4/IPv6 forensic checkup: IANA Genesis pedigree, 6-DB GeoIP purity, RIPE BGP/RPKI, RDAP/WHOIS, Shodan CVEs, 14 live DoH DNSBLs &amp; WebRTC leak audit." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23161b24' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='29' cy='29' r='13' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Ccircle cx='29' cy='29' r='4.2' fill='%2334d399'/%3E%3Cline x1='38.5' y1='38.5' x2='49' y2='49' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=1.2.0" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.5" cy="10.5" r="5.8" stroke="var(--accent)" stroke-width="2.2" />
+            <circle cx="10.5" cy="10.5" r="2" fill="var(--good)" />
+            <line x1="15" y1="15" x2="20" y2="20" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">IPLens</span>
+            <span class="ver-pill mono">v1.1.0</span>
+            <span class="edition-pill" id="editionPill">Web Edition</span>
+          </div>
+          <div class="brand-sub" id="brandSub">Zero-Key IPv4/IPv6 Forensic, IANA Genesis, BGP/RPKI, RDAP/WHOIS, Shodan, DoH DNSBL &amp; WebRTC Leak Suite</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-good" id="btnCopyMd">Copy MD</button>
+        <button type="button" class="btn btn-violet mono" id="btnExportJson">JSON</button>
+        <a class="btn" id="btnDesktop" href="https://github.com/rodvay/IPLens/releases/latest" target="_blank" rel="noopener">Desktop EXE (177 KB)</a>
+        <button type="button" class="btn" id="btnTheme">Theme: Fluent</button>
+        <div class="lang-seg" role="group" aria-label="Language">
+          <button type="button" id="lang_en">EN</button>
+          <button type="button" id="lang_tr">TR</button>
+          <button type="button" id="lang_zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="toolbar-card">
+      <div class="search-row">
+        <div class="input-wrap">
+          <span class="input-prefix" id="prefixTarget">Target:</span>
+          <input type="text" id="targetInput" class="mono" spellcheck="false" autocomplete="off" />
+        </div>
+        <button type="button" class="btn btn-primary" id="btnScan">Check IP</button>
+        <button type="button" class="btn btn-good" id="btnMyIp">My IP</button>
+      </div>
+      <div class="quick-row">
+        <div class="preset-chips">
+          <span class="preset-lbl" id="presetLbl">Quick Test:</span>
+          <button type="button" class="chip mono" data-preset="1.1.1.1">1.1.1.1 (APNIC/CF)</button>
+          <button type="button" class="chip mono" data-preset="8.8.8.8">8.8.8.8 (1992 Legacy)</button>
+          <button type="button" class="chip mono" data-preset="2606:4700:4700::1111">2606:4700:4700::1111 (IPv6)</button>
+          <button type="button" class="chip mono" data-preset="openai.com">openai.com (Domain)</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="heroContainer"></div>
+
+    <div class="tabs-bar">
+      <div class="tabs-list" role="tablist">
+        <button type="button" class="tab-btn active" id="tabBtn_0">Overview &amp; Purity</button>
+        <button type="button" class="tab-btn" id="tabBtn_1">Genesis, BGP &amp; RDAP</button>
+        <button type="button" class="tab-btn" id="tabBtn_2">Security &amp; 14 DNSBL</button>
+        <button type="button" class="tab-btn" id="tabBtn_3">WebRTC, Split &amp; Edge</button>
+      </div>
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:15%"></div></div>
+        <span class="progress-txt" id="progressTxt">Scanning...</span>
+      </div>
+    </div>
+
+    <section id="tabPane_0" class="tab-pane"></section>
+    <section id="tabPane_1" class="tab-pane hidden"></section>
+    <section id="tabPane_2" class="tab-pane hidden"></section>
+    <section id="tabPane_3" class="tab-pane hidden"></section>
+
+    <footer class="footer">
+      <span id="footLeft">100% Client-Side CORS Queries · Zero Backend Logging · Supports ?ip= URL sharing</span>
+      <span>
+        <a href="https://github.com/rodvay/IPLens" target="_blank" rel="noopener">GitHub (MIT)</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/rodvay/ZeroBox" target="_blank" rel="noopener">ZeroBox</a>
+        &nbsp;·&nbsp;
+        <a href="https://linux.do" target="_blank" rel="noopener">LINUX DO</a>
+      </span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=1.2.0"></script>
+</body>
+</html>
